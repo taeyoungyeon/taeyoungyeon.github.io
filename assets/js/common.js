@@ -1,1 +1,42 @@
-$(document).ready(function(){if($("a.abstract").click(function(){$(this).parent().parent().find(".abstract.hidden").toggleClass("open"),$(this).parent().parent().find(".award.hidden.open").toggleClass("open"),$(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open")}),$("a.award").click(function(){$(this).parent().parent().find(".abstract.hidden.open").toggleClass("open"),$(this).parent().parent().find(".award.hidden").toggleClass("open"),$(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open")}),$("a.bibtex").click(function(){$(this).parent().parent().find(".abstract.hidden.open").toggleClass("open"),$(this).parent().parent().find(".award.hidden.open").toggleClass("open"),$(this).parent().parent().find(".bibtex.hidden").toggleClass("open")}),$("a").removeClass("waves-effect waves-light"),$("#toc-sidebar").length){$(".publications h2").each(function(){$(this).attr("data-toc-skip","")});var e="#toc-sidebar",t=$(e);Toc.init(t),$("body").scrollspy({target:e})}const n=document.createElement("link");n.href="../css/jupyter.css",n.rel="stylesheet",n.type="text/css";let a=determineComputedTheme();$(".jupyter-notebook-iframe-container iframe").each(function(){$(this).contents().find("head").append(n),"dark"==a&&$(this).bind("load",function(){$(this).contents().find("body").attr({"data-jp-theme-light":"false","data-jp-theme-name":"JupyterLab Dark"})})}),$('[data-toggle="popover"]').popover({trigger:"hover"})});
+// aHR0cHM6Ly9naXRodWIuY29tL2x1b3N0MjYvYWNhZGVtaWMtaG9tZXBhZ2U=
+$(function () {
+    lazyLoadOptions = {
+        scrollDirection: 'vertical',
+        effect: 'fadeIn',
+        effectTime: 300,
+        placeholder: "",
+        onError: function(element) {
+            console.log('[lazyload] Error loading ' + element.data('src'));
+        },
+        afterLoad: function(element) {
+            if (element.is('img')) {
+                // remove background-image style
+                element.css('background-image', 'none');
+                element.css('min-height', '0');
+            } else if (element.is('div')) {
+                // set the style to background-size: cover; 
+                element.css('background-size', 'cover');
+                element.css('background-position', 'center');
+            }
+        }
+    }
+
+    $('img.lazy, div.lazy:not(.always-load)').Lazy({visibleOnly: true, ...lazyLoadOptions});
+    $('div.lazy.always-load').Lazy({visibleOnly: false, ...lazyLoadOptions});
+
+    $('[data-toggle="tooltip"]').tooltip()
+
+    var $grid = $('.grid').masonry({
+        "percentPosition": true,
+        "itemSelector": ".grid-item",
+        "columnWidth": ".grid-sizer"
+    });
+    // layout Masonry after each image loads
+    $grid.imagesLoaded().progress(function () {
+        $grid.masonry('layout');
+    });
+
+    $(".lazy").on("load", function () {
+        $grid.masonry('layout');
+    });
+})
