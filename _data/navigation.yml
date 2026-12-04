@@ -1,0 +1,7 @@
+pages:
+- name: Home
+  url: /
+- name: Publications
+  url: /publications/
+- name: CV
+  url: /assets/pdf/CV_taeyoungyeon.pdf
