@@ -21,13 +21,13 @@ short_bio: |
 
   I now have AI write most of my code, so more of my job is reviewing its output than writing it. A CHI 2024 study found that people [overlooked the errors in ChatGPT's answers 39% of the time](https://doi.org/10.1145/3613904.3642596).
 
-  In the future, AI will replace many human decision-making processes by automation. But even though AI can be perfect, humans have limited context and also need more personalized algorithms to let them think and act. I believe AI also needs context from the human side, as today it only sees what a person types.
+  In the future, AI will replace many human decision-making processes by automation. But even though AI can be perfect, humans have limited context and also need more personalized algorithms to let them think and act. I believe AI also needs context from the human side, as today it has very limited text-only information from the human side.
 
   My work focuses on helping **human decision-making with AI** by
 
   1. using **consumer devices** with **real-time sensing**,
   2. understanding human behavior with **AI agents**,
-  3. and finding intervention and interaction techniques.
+  3. and finding personalized intervention and interaction techniques.
 
 # From the CV (_cv/cv.tex)
 education:
